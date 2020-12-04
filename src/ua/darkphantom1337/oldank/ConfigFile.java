@@ -60,6 +60,7 @@ public class ConfigFile {
 		getCfgFile().set("EnableCommands", Arrays.asList(new String[] { "police" }));
 		getCfgFile().set("Commands.police.Permission", "ankcmd.police");
 		getCfgFile().set("Commands.police.SendInfo", true);
+		getCfgFile().set("Commands.police.Time", 2);
 		getCfgFile().set("Commands.police.Commands",
 				Arrays.asList(new String[] { "PLAYER;heal %player%", "SERVER;give %player% stone 64" }));
 		getCfgFile().set("Commands.police.Messages",
@@ -73,7 +74,11 @@ public class ConfigFile {
 		getCfgFile().set("CommandsNoPermMsg", "&4У вас нет доступа к этой команде :-(");
 		saveCfgFile();
 	}
-
+	
+	public Integer getTime(String cmdname) {
+		return getCfgFile().getInt("Commands." + cmdname + ".Time");
+	}
+ 
 	public String getCommandPerm(String cmdname) {
 		return getCfgFile().getString("Commands." + cmdname + ".Permission");
 	}
